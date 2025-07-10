@@ -1,0 +1,25 @@
+/* .services-wrapper {
+  background: linear-gradient(to right, #0d0d0d, #1f1f1f);
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+} */
+.services-wrapper .card {
+  transition: transform 0.3s ease;
+}
+
+.services-wrapper .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.card:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,16 @@
+.detail-section {
+  background: #000;
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+.detail-img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  margin: 20px auto;
+}
+.detail-info p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+}

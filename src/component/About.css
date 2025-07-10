@@ -1,0 +1,13 @@
+.about-wrapper {
+  background: linear-gradient(to right, #000000, #1a1a1a);
+}
+
+.about-text h2,
+.about-text h4 {
+  text-transform: uppercase;
+}
+
+.about-image img {
+  max-height: 400px;
+  object-fit: cover;
+}
