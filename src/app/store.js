@@ -7,6 +7,7 @@ import blogReducer from '../Features/BlogSlice';
 
 
 
+
 export  const store = configureStore({
          
   reducer: {
@@ -14,7 +15,8 @@ export  const store = configureStore({
     about: aboutReducer,
     services: servicesReducer,
     contact: contactReducer,
-    blog: blogReducer
+    blog: blogReducer,
+    
     
     
   },
@@ -22,13 +24,7 @@ export  const store = configureStore({
 
 export default store
 
-// src/app/store.js
 
-// src/app/store.js
-// src/app/store.js
-
-// if using contact too
-// src/app/store.js
 
 
 

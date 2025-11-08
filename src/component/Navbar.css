@@ -1,54 +1,110 @@
+.navbar {
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  padding: 0.7rem 1rem;
+}
+
 .navbar-brand {
-  font-family: 'Segoe UI', sans-serif;
-  letter-spacing: 1px;
+  font-weight: 600;
+  color: #00bcd4 !important;
 }
 
-.nav-link {
-  color: #ffffffcc !important;
-  transition: all 0.3s ease;
+.navbar-brand:hover {
+  color: #25d3f2 !important;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #0dcaf0 !important;
-  border-bottom: 2px solid #0dcaf0;
+.navbar-nav .nav-link {
+  color: #fff !important;
+  transition: 0.3s;
+  position: relative;
 }
 
-.search-bar {
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #00bcd4 !important;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #00bcd4;
+  transition: width 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+/* ✈ Compact Search Box */
+.search-mini {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 30px;
-  padding: 6px 15px;
-  width: 200px;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
+  padding: 2px 4px;
+  height: 30px;
 }
 
-.search-bar:focus {
-  outline: none;
-  box-shadow: 0 0 5px #0dcaf0;
-  border: 1px solid #0dcaf0;
-}
-
-@media (max-width: 992px) {
-  .search-bar {
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  .navbar-nav {
-    gap: 10px !important;
-  }
-}
-/* src/Component/Navbar.css */
-
-.search-bar {
-  max-width: 170px;
+.search-mini-input {
+  width: 55px;
+  border: none;
+  background: transparent;
+  color: #fff;
   font-size: 0.85rem;
+  outline: none;
+  text-align: center;
+  transition: width 0.3s ease-in-out;
 }
 
-@media (max-width: 768px) {
-  .search-bar {
-    margin-top: 10px;
-    width: 100%;
+.search-mini-input::placeholder {
+  color: #cfd8dc;
+}
+
+/* Expand input slightly when focused */
+.search-mini-input:focus {
+  width: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+}
+
+.search-mini-btn {
+  background: #00bcd4;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-mini-btn:hover {
+  background: #03a9c9;
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(12, 22, 41, 0.95);
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .search-mini {
+    justify-content: center;
+    margin-top: 0.6rem;
+  }
+
+  .search-mini-input {
+    width: 70%;
   }
 }
-

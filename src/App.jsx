@@ -11,28 +11,29 @@ import Blog from './component/Blog'
 import BlogDetail from './Features/BlogDetails'
 
 
-function App() {
+  function App() {
   return (
     <Router>
       <Navbar />
-      <div className="container mt-4">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/service" element={<Services />} />
-          <Route path="/service/:id" element={<ServiceDetail />} />
-
-          <Route path="/contact" element={<Contact/>} />
-          <Route path='/Blog' element={<Blog/>}/>
-          <Route path="/blog/:id" element={<BlogDetail />} />
-          
-
-
-        </Routes>
-      </div>
+      
+      <Routes>
+        <Route path="/" element={<Home />} />
+        
+        <Route path="/about" element={<About />} />
+        <Route path="/service" element={<Services />} />
+        <Route path="/service/:id" element={<ServiceDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogDetail />} />
+      </Routes>
       <Footer />
     </Router>
   )
 }
+export default App;
 
-export default App
+
+
+
+
+

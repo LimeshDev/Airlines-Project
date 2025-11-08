@@ -1,4 +1,4 @@
-// src/Components/BookingModal.jsx
+
 import React from 'react';
 
 export default function BookingModal({ show, onClose, service }) {

@@ -1,69 +1,155 @@
-/* src/Component/AirgraphBlog.css */
-
+/* 🌌 Overall Blog Section */
 .blog-section {
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #f2f6fc, #ffffff);
-}
-
-.blog-title {
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  padding: 80px 20px;
   text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  font-weight: bold;
-  color: #004080;
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
 }
 
+/* ✈️ Decorative Airplane Light Effect */
+.blog-section::before {
+  content: '';
+  position: absolute;
+  background: url('https://cdn-icons-png.flaticon.com/512/201/201623.png') no-repeat;
+  opacity: 0.05;
+  top: 10%;
+  left: 5%;
+  background-size: 350px;
+  width: 350px;
+  height: 350px;
+  z-index: 0;
+}
+
+.blog-section::after {
+  content: '';
+  position: absolute;
+  background: url('https://cdn-icons-png.flaticon.com/512/201/201623.png') no-repeat;
+  opacity: 0.05;
+  bottom: 5%;
+  right: 5%;
+  background-size: 300px;
+  width: 300px;
+  height: 300px;
+  transform: rotate(25deg);
+  z-index: 0;
+}
+
+/* 🛫 Title */
+.blog-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #00bcd4;
+  text-shadow: 0 0 15px rgba(0, 188, 212, 0.6);
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 2;
+}
+
+/* 🧩 Blog Grid */
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  padding: 0 20px;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
 }
 
+/* 🎫 Blog Card */
 .blog-card {
-  background-color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
+  box-shadow: 0 8px 20px rgba(0, 188, 212, 0.1);
+  transition: all 0.4s ease-in-out;
+  backdrop-filter: blur(6px);
 }
 
 .blog-card:hover {
-  transform: scale(1.03);
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 188, 212, 0.25);
 }
 
+/* ✈️ Flight Image */
 .flight-img {
   width: 100%;
   height: 180px;
   object-fit: cover;
-  border-bottom: 3px solid #004080;
+  border-bottom: 2px solid #00bcd4;
 }
 
+/* 📋 Blog Content */
 .blog-content {
-  padding: 15px 20px;
+  padding: 20px;
+  color: #e0f7fa;
 }
 
 .blog-content h3 {
-  color: #003366;
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
 .blog-content p {
   margin: 5px 0;
   font-size: 0.95rem;
+  color: #b0bec5;
 }
 
+/* 🎟️ Ticket Button */
 .ticket-btn {
-  margin-top: 10px;
-  background-color: #007bff;
-  color: white;
+  margin-top: 15px;
+  background: linear-gradient(90deg, #00bcd4, #03a9f4);
+  color: #fff;
   border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(3, 169, 244, 0.3);
 }
 
 .ticket-btn:hover {
-  background-color: #0056b3;
+  background: linear-gradient(90deg, #03a9f4, #00bcd4);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 188, 212, 0.5);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .blog-title {
+    font-size: 2rem;
+  }
+
+  .blog-card {
+    border-radius: 15px;
+  }
+
+  .flight-img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-section {
+    padding: 60px 10px;
+  }
+
+  .blog-title {
+    font-size: 1.7rem;
+  }
+
+  .ticket-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
 }

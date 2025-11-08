@@ -1,4 +1,4 @@
-// src/Features/aboutSlice.js
+
 import { createSlice } from '@reduxjs/toolkit';
 
 const aboutSlice = createSlice({
@@ -10,7 +10,7 @@ const aboutSlice = createSlice({
     content: `Curly Airlines is a premier private jet charter service offering luxurious and personalized air travel.
 We specialize in providing safe, seamless, and comfortable flights to our elite clientele. 
 Our fleet is maintained to the highest standards, and our experienced crew is dedicated to making your journey exceptional.`,
-    image: 'https://images.pexels.com/photos/912050/pexels-photo-912050.jpeg' // Replace with your own
+    image: 'https://images.pexels.com/photos/912050/pexels-photo-912050.jpeg' 
   },
   reducers: {}
 });

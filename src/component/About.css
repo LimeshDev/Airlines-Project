@@ -1,13 +1,158 @@
-.about-wrapper {
-  background: linear-gradient(to right, #000000, #1a1a1a);
+.about-section {
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  color: #fff;
+  padding: 4rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
 }
 
-.about-text h2,
-.about-text h4 {
-  text-transform: uppercase;
+/* 🌅 Header Section */
+.about-header h2 {
+  color: #00bcd4;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+}
+
+.about-header p {
+  color: #b2ebf2;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* 🧭 About Container */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.about-text {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+}
+
+.about-text h3 {
+  color: #00bcd4;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.about-text p {
+  color: #e0f7fa;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.about-text ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.about-text ul li {
+  margin-bottom: 0.6rem;
+  color: #b2ebf2;
 }
 
 .about-image img {
-  max-height: 400px;
-  object-fit: cover;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(0, 188, 212, 0.4);
+}
+
+/* 🎯 Mission Section */
+.about-mission {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin: 4rem 0;
+}
+
+.mission-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3);
+}
+
+/* 🛫 Flight Banner */
+.flight-banner {
+  background: linear-gradient(90deg, #00bcd4, #0288d1);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.flight-text h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.flight-text p {
+  font-size: 1rem;
+  color: #e0f7fa;
+}
+
+.plane-img {
+  width: 120px;
+  animation: fly 10s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+}
+
+/* ✈️ Animation */
+@keyframes fly {
+  0% {
+    transform: translateX(-100px);
+  }
+  50% {
+    transform: translateX(40px);
+  }
+  100% {
+    transform: translateX(-100px);
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .flight-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .plane-img {
+    width: 80px;
+  }
 }

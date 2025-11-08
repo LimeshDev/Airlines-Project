@@ -23,3 +23,30 @@
   transition: 0.3s ease;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
+
+/* ✅ Remove top and bottom spacing on .container inside Services */
+.bg-dark .container {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ✅ Optional: Tighten spacing for heading too */
+.bg-dark h2,
+.bg-dark .mb-4 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ✅ Add margin-bottom to h2 for spacing above search bar */
+.services-wrapper h2 {
+  margin-bottom: 1rem !important; /* ≈ 16px */
+}
+
+/* ✅ Optional: add top spacing to search bar if needed */
+.services-wrapper .search-input-wrapper {
+  margin-top: 0.5rem;
+}

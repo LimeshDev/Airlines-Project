@@ -1,0 +1,93 @@
+.footer-section {
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  color: #fff;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-section::before {
+  content: '';
+  position: absolute;
+  background: url('https://cdn-icons-png.flaticon.com/512/201/201623.png') no-repeat;
+  opacity: 0.05;
+  background-size: 400px;
+  top: 20%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  z-index: 0;
+}
+
+.footer-logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.footer-about {
+  font-size: 0.9rem;
+  color: #cfd8dc;
+  max-width: 320px;
+  margin: auto;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-link {
+  color: #cfd8dc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #00bcd4;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.social-btn {
+  color: #fff;
+  background: #00bcd4;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+  background: #03a9c9;
+}
+
+.footer-bottom {
+  font-size: 0.9rem;
+  color: #b0bec5;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .footer-section {
+    text-align: center;
+  }
+
+  .footer-about {
+    margin-top: 0.5rem;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}

@@ -1,3 +1,10 @@
+/* General Wrapper */
+.home-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hero Section */
 .vh-100 {
   height: 100vh;
   width: 100%;
@@ -18,23 +25,6 @@
   padding: 1rem;
 }
 
-.h2bar {
-  font-size: 3rem;
-  font-weight: 700;
-  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-/* App.css ya index.css me likho */
-
-
-/* Home.css */
-.home-wrapper {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-
 .hero-content p {
   font-size: 1.2rem;
   line-height: 1.6;
@@ -43,6 +33,36 @@
   max-width: 90%;
 }
 
+.h2bar {
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+/* ---------------------- HERO BUTTON ---------------------- */
+/* Normal size, airline theme */
+.hero-btn {
+  padding: 10px 24px;          /* normal size */
+  font-size: 1rem;             /* normal readable font */
+  font-weight: 600;
+  border-radius: 8px;          /* subtle rounded */
+  border: none;
+  background: rgb(167, 167, 5);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(90deg, #2a5298, #1e3c72); /* hover gradient */
+}
+
+/* Other Buttons and Inputs */
 .btn.bg-dark {
   padding: 12px 28px;
   border-radius: 30px;
@@ -56,12 +76,6 @@
 .btn.bg-dark:hover {
   transform: translateY(-2px) scale(1.03);
   background: linear-gradient(135deg, #000, #555);
-}
-
-.container {
-  margin-top: 60px;
-  padding-left: 1rem;
-  padding-right: 1rem;
 }
 
 input.form-control {
@@ -99,8 +113,7 @@ button.btn-primary:hover {
   transform: scale(1.01);
 }
 
-
-
+/* Fade In Animation */
 @keyframes fadeInUp {
   0% {
     opacity: 0;
@@ -112,18 +125,21 @@ button.btn-primary:hover {
   }
 }
 
+/* Media Queries for Responsiveness */
 @media (max-width: 992px) {
   .h2bar {
     font-size: 2.2rem;
   }
-
   .hero-content {
     left: 5%;
     right: 5%;
   }
-
   .hero-content p {
     font-size: 1.05rem;
+  }
+  .hero-btn {
+    padding: 9px 20px;
+    font-size: 0.95rem;
   }
 }
 
@@ -131,19 +147,20 @@ button.btn-primary:hover {
   .vh-100 {
     height: 75vh;
   }
-
   .h2bar {
     font-size: 1.8rem;
   }
-
   .hero-content {
     top: 45%;
     left: 4%;
     right: 4%;
   }
-
   .hero-content p {
     font-size: 1rem;
+  }
+  .hero-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
   }
 }
 
@@ -151,35 +168,15 @@ button.btn-primary:hover {
   .h2bar {
     font-size: 1.5rem;
   }
-
   .hero-content p {
     font-size: 0.95rem;
   }
-
-  .btn.bg-dark {
-    padding: 10px 20px;
-    font-size: 0.95rem;
+  .hero-btn {
+    padding: 7px 16px;
+    font-size: 0.85rem;
   }
-
-  button.btn-primary {
-    font-size: 0.95rem;
-    padding: 10px 20px;
-  }
-
   input.form-control {
     font-size: 0.95rem;
     padding: 10px;
   }
-}
-/* src/Home.css */
-
-.hero-section {
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-section img {
-  height: 100vh;
-  object-fit: cover;
 }

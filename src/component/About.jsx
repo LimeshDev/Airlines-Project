@@ -1,89 +1,83 @@
-import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import './About.css';
+import React, { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import "./About.css";
 
 export default function About() {
-  const about = useSelector((state) => state.about);
-
   useEffect(() => {
-    AOS.init({ duration: 1000 });
+    AOS.init({ duration: 1000, once: true });
   }, []);
 
-  if (!about) return <div>Loading...</div>;
-
-  const { title, subtitle, content, image } = about;
-
   return (
-    <div className="about-wrapper bg-dark text-light">
-      {/* Main About Section */}
-      <div className="container d-flex flex-column flex-lg-row align-items-center gap-5 py-5">
-        <div className="about-text w-100" data-aos="fade-right">
-          <h2 className="text-warning fw-bold">{title}</h2>
-          <h4 className="text-light mb-3">{subtitle}</h4>
-          <p className="lead">{content}</p>
+    <section className="about-section">
+      <div className="about-header text-center">
+        <h2 data-aos="fade-down"> About FlyNext Airlines</h2>
+        <p data-aos="fade-up">
+          Experience luxury, comfort, and technology that redefines air travel.
+        </p>
+      </div>
+
+      <div className="about-container">
+        <div className="about-text" data-aos="fade-right">
+          <h3>Who We Are</h3>
+          <p>
+            At <strong>FlyNext Airlines</strong>, we go beyond just connecting
+            destinations. We connect dreams. Our mission is to make your journey
+            as memorable as your destination — with world-class service, safety,
+            and speed.
+          </p>
+          <ul>
+            <li>🛫 Modern & eco-efficient aircrafts</li>
+            <li>👨‍✈️ Expert and friendly cabin crew</li>
+            <li>🌐 Global network across 60+ destinations</li>
+          </ul>
         </div>
-        <div className="about-image w-100 text-center" data-aos="fade-left">
-          <img src={image} alt="About Jet" className="img-fluid rounded shadow-lg" />
+
+        <div className="about-image" data-aos="fade-left">
+          <img
+            src="https://t4.ftcdn.net/jpg/02/85/76/77/360_F_285767795_exgwPzH0zaLSbnc89ex7Mza2egAs4YiY.jpg"
+            alt="Luxury Jet"
+          />
         </div>
       </div>
 
-      {/* Mission & Vision Section */}
-      <div className="container my-5">
-        <div className="row text-center g-4">
-          <div className="col-md-6" data-aos="zoom-in-up">
-            <div className="card bg-secondary text-light border-0 h-100 shadow">
-              <div className="card-body">
-                <h3 className="text-warning fw-bold">Our Mission</h3>
-                <p>
-                  To redefine luxury air travel through personalized service, cutting-edge safety, and unmatched comfort.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-6" data-aos="zoom-in-up" data-aos-delay="200">
-            <div className="card bg-secondary text-light border-0 h-100 shadow">
-              <div className="card-body">
-                <h3 className="text-warning fw-bold">Our Vision</h3>
-                <p>
-                  To become the global leader in private aviation by delivering premium experiences that exceed expectations.
-                </p>
-              </div>
-            </div>
-          </div>
+      <div className="about-mission">
+        <div className="mission-card" data-aos="zoom-in">
+          <h3>🎯 Our Mission</h3>
+          <p>
+            To redefine modern air travel by combining comfort, punctuality, and
+            innovation — creating experiences that feel effortless and elegant.
+          </p>
+        </div>
+        <div className="mission-card" data-aos="zoom-in" data-aos-delay="150">
+          <h3>🌍 Our Vision</h3>
+          <p>
+            To become a global leader in aviation by providing premium service
+            that inspires travelers worldwide.
+          </p>
+        </div>
+        <div className="mission-card" data-aos="zoom-in" data-aos-delay="300">
+          <h3>💎 Our Values</h3>
+          <p>
+            Safety, integrity, excellence, and customer delight — these are the
+            wings that lift every FlyNext flight.
+          </p>
         </div>
       </div>
 
-      {/* Why Choose Us Section */}
-      <div className="container my-5">
-        <h2 className="text-warning text-center mb-4" data-aos="fade-up">Why Choose Curly Airlines?</h2>
-        <div className="row g-4 text-center">
-          <div className="col-md-4" data-aos="flip-left">
-            <div className="p-4 bg-black rounded shadow h-100">
-              <h4 className="fw-bold text-light">✈️ Luxury Fleet</h4>
-              <p className="text-light">Top-class aircraft with ultra-modern interiors and maximum comfort.</p>
-            </div>
-          </div>
-          <div className="col-md-4" data-aos="flip-left" data-aos-delay="150">
-            <div className="p-4 bg-black rounded shadow h-100">
-              <h4 className="fw-bold text-light">👨‍✈️ Expert Crew</h4>
-              <p className="text-light">Our pilots and staff are trained for excellence and professionalism.</p>
-            </div>
-          </div>
-          <div className="col-md-4" data-aos="flip-left" data-aos-delay="300">
-            <div className="p-4 bg-black rounded shadow h-100">
-              <h4 className="fw-bold text-light">🕐 On-Time Promise</h4>
-              <p className="text-light">We value your time. Punctuality and reliability are our core strengths.</p>
-            </div>
-          </div>
+      <div className="flight-banner" data-aos="fade-up">
+        <div className="flight-text">
+          <h2>Fly Smarter. Fly Higher. FlyNext.</h2>
+          <p>
+            Discover the next generation of air travel — comfort meets class.
+          </p>
         </div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/201/201623.png"
+          alt="Flying Plane"
+          className="plane-img"
+        />
       </div>
-
-      {/* Footer */}
-      <div className="text-center py-4 bg-black text-secondary">
-        &copy; {new Date().getFullYear()} Curly Airlines | Private Jet Services
-      </div>
-    </div>
+    </section>
   );
 }

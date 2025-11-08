@@ -1,64 +1,127 @@
-// src/Component/ContactUs.jsx
+import React, { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { sendMessage } from "../Features/ContactSlice";
+import { FaPlaneDeparture, FaPlaneArrival } from "react-icons/fa";
+import { MdDateRange } from "react-icons/md";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
+import "./Contact.css";
 
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { sendMessage } from '../Features/ContactSlice';
-import './Contact.css'; // You’ll need to style this
+const flightsData = [
+  { from: "New York", to: "London", distance: 5567 },
+  { from: "Paris", to: "Dubai", distance: 5247 },
+  { from: "Mumbai", to: "Singapore", distance: 3780 },
+  { from: "Los Angeles", to: "Tokyo", distance: 5470 },
+  { from: "Delhi", to: "London", distance: 6710 },
+];
 
 export default function ContactUs() {
   const dispatch = useDispatch();
+  const [showModal, setShowModal] = useState(false);
+
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    phone: "",
+    from: "",
+    to: "",
+    date: "",
+    passengers: 1,
+    subject: "",
+    message: "",
   });
+
+  const [flightInfo, setFlightInfo] = useState({
+    flightName: "",
+    distance: 0,
+    price: 0,
+  });
+
+  useEffect(() => {
+    const flight = flightsData.find(
+      (f) => f.from === formData.from && f.to === formData.to
+    );
+    if (flight) {
+      const pricePerKm = 8.5; // ₹8.5 per km example
+      setFlightInfo({
+        flightName: `Flynext Airways ${flight.from} → ${flight.to}`,
+        distance: flight.distance,
+        price: (flight.distance * pricePerKm * formData.passengers).toFixed(2),
+      });
+    } else {
+      setFlightInfo({ flightName: "", distance: 0, price: 0 });
+    }
+  }, [formData.from, formData.to, formData.passengers]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handlePassengerChange = (increment) => {
+    setFormData((prev) => ({
+      ...prev,
+      passengers: Math.max(1, prev.passengers + increment),
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(sendMessage(formData));
-    alert('Message Sent Successfully!');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
+    dispatch(sendMessage({ ...formData, flightInfo }));
+    setShowModal(true);
+  };
+
+  const downloadTicket = () => {
+    const doc = new jsPDF();
+    doc.setFontSize(18);
+    doc.text("✈️ Flynext Airways Ticket", 70, 20);
+    doc.autoTable({
+      startY: 30,
+      head: [["Field", "Details"]],
+      body: [
+        ["Passenger Name", formData.name],
+        ["From", formData.from],
+        ["To", formData.to],
+        ["Date", formData.date],
+        ["Passengers", formData.passengers],
+        ["Flight", flightInfo.flightName],
+        ["Distance", `${flightInfo.distance} km`],
+        ["Total Price", `₹${flightInfo.price}`],
+      ],
     });
+    doc.save(`${formData.name}_Flynext_Ticket.pdf`);
   };
 
   return (
-    <div className="contact-section">
-      <h1 className='text-center'>Contact Us</h1>
-      <div className="container d-flex flex-wrap justify-content-between align-items-start py-1">
-        {/* Left Content */}
-        <div className="contact-left" style={{ flex: '1', minWidth: '300px', marginBottom: '30px' }}>
-          <h6 className="text-warning fw-semibold">Talk to us</h6>
-          <h2 className="fw-bold mb-3">Any Question? <br /> Fell Free to Contact</h2>
-          <p className="text-muted mb-4">
-            With a vast array of popular private planes to choose from,
-            travelling by private jet charter is the most efficient
+    <div className="contact-section py-5">
+      <h1 className="text-center text-light mb-4">
+        Contact & Flight Booking 
+      </h1>
+      <div className="container d-flex flex-wrap justify-content-between gap-4">
+        {/* Left Info Box */}
+        <div className="contact-left flex-fill p-4 rounded-4 shadow">
+          <h5 className="fw-semibold text-warning">Talk to Us</h5>
+          <h2 className="fw-bold mb-3 text-white">
+            Have Questions? <br /> We’re Here to Help
+          </h2>
+          <p className="text-light">
+            Choose from a variety of private jets and book instantly. 
+            Our team ensures a seamless, luxury flying experience.
           </p>
-          <div className="social-icons d-flex gap-3">
-            <i className="bi bi-twitter fs-4"></i>
-            <i className="bi bi-youtube fs-4"></i>
-            <i className="bi bi-instagram fs-4"></i>
-          </div>
         </div>
 
-        {/* Right Form */}
-        <form className="contact-form bg-white rounded-4 p-4 shadow" onSubmit={handleSubmit} style={{ flex: '1', minWidth: '300px', maxWidth: '600px' }}>
+        {/* Booking Form */}
+        <form
+          className="contact-form flex-fill bg-white rounded-4 p-4 shadow"
+          onSubmit={handleSubmit}
+        >
+          <h5 className="fw-bold mb-3 text-center">Book Your Flight</h5>
+
           <div className="row g-3">
             <div className="col-md-6">
               <input
                 type="text"
                 name="name"
-                placeholder="Name"
+                placeholder="Full Name"
                 className="form-control"
                 value={formData.name}
                 onChange={handleChange}
@@ -69,7 +132,7 @@ export default function ContactUs() {
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
+                placeholder="Email Address"
                 className="form-control"
                 value={formData.email}
                 onChange={handleChange}
@@ -80,7 +143,7 @@ export default function ContactUs() {
               <input
                 type="tel"
                 name="phone"
-                placeholder="Phone"
+                placeholder="Phone Number"
                 className="form-control"
                 value={formData.phone}
                 onChange={handleChange}
@@ -96,28 +159,152 @@ export default function ContactUs() {
                 <option value="">Subject</option>
                 <option value="Booking">Booking</option>
                 <option value="Support">Support</option>
-                <option value="Other">Other</option>
               </select>
             </div>
+
+            {/* Flight Inputs */}
+            <div className="col-md-6">
+              <div className="input-group">
+                <span className="input-group-text">
+                  <FaPlaneDeparture />
+                </span>
+                <input
+                  type="text"
+                  name="from"
+                  placeholder="From"
+                  className="form-control"
+                  value={formData.from}
+                  onChange={handleChange}
+                  list="locations"
+                  required
+                />
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="input-group">
+                <span className="input-group-text">
+                  <FaPlaneArrival />
+                </span>
+                <input
+                  type="text"
+                  name="to"
+                  placeholder="To"
+                  className="form-control"
+                  value={formData.to}
+                  onChange={handleChange}
+                  list="locations"
+                  required
+                />
+              </div>
+            </div>
+
+            <datalist id="locations">
+              <option value="New York" />
+              <option value="London" />
+              <option value="Paris" />
+              <option value="Dubai" />
+              <option value="Mumbai" />
+              <option value="Singapore" />
+              <option value="Los Angeles" />
+              <option value="Tokyo" />
+              <option value="Delhi" />
+            </datalist>
+
+            <div className="col-md-6">
+              <div className="input-group">
+                <span className="input-group-text">
+                  <MdDateRange />
+                </span>
+                <input
+                  type="date"
+                  name="date"
+                  className="form-control"
+                  value={formData.date}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+            <div className="col-md-6 d-flex align-items-center">
+              <label className="me-3 fw-semibold">Passengers:</label>
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={() => handlePassengerChange(-1)}
+              >
+                -
+              </button>
+              <span className="px-3">{formData.passengers}</span>
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={() => handlePassengerChange(1)}
+              >
+                +
+              </button>
+            </div>
+
+            {flightInfo.flightName && (
+              <div className="col-12 mt-3 bg-light p-3 rounded">
+                <p><strong>Flight:</strong> {flightInfo.flightName}</p>
+                <p><strong>Distance:</strong> {flightInfo.distance} km</p>
+                <p><strong>Total Price:</strong> ₹{flightInfo.price}</p>
+              </div>
+            )}
+
             <div className="col-12">
               <textarea
                 name="message"
-                rows="4"
+                rows="3"
                 className="form-control"
                 placeholder="Message"
                 value={formData.message}
                 onChange={handleChange}
-                required
               />
             </div>
+
             <div className="col-12 text-end">
-              <button type="submit" className="btn btn-warning px-4 rounded-pill fw-bold">
-                Submit Now →
+              <button
+                type="submit"
+                className="btn btn-primary rounded-pill px-4 fw-bold"
+              >
+                Submit Booking →
               </button>
             </div>
           </div>
         </form>
       </div>
+
+      {/* Modal Popup */}
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h4 className="text-center text-primary mb-3"> Booking Confirmed!</h4>
+            <p><strong>Name:</strong> {formData.name}</p>
+            <p><strong>From:</strong> {formData.from}</p>
+            <p><strong>To:</strong> {formData.to}</p>
+            <p><strong>Date:</strong> {formData.date}</p>
+            <p><strong>Passengers:</strong> {formData.passengers}</p>
+            <p><strong>Flight:</strong> {flightInfo.flightName}</p>
+            <p><strong>Total Price:</strong> ₹{flightInfo.price}</p>
+
+            <div className="text-center mt-3">
+              <button
+                className="btn btn-success me-2"
+                onClick={downloadTicket}
+              >
+                Download Ticket (PDF)
+              </button>
+              <button
+                className="btn btn-secondary"
+                onClick={() => setShowModal(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

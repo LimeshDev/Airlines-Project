@@ -1,33 +1,38 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom'; // ⬅️ useNavigate added
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import './Navbar.css';
+import { FaSearch } from 'react-icons/fa';
 
 export default function Navbar() {
   const [searchText, setSearchText] = useState('');
-  const navigate = useNavigate(); // ⬅️ hook for navigation
+  const navigate = useNavigate();
 
-  const handleSearchSubmit = (e) => {
+  const handleSearch = () => {
+    const input = searchText.trim().toLowerCase();
+    if (!input) return;
+
+    if (input === 'home') navigate('/');
+    else if (input === 'about') navigate('/about');
+    else if (input === 'services' || input === 'service') navigate('/service');
+    else if (input === 'blog') navigate('/blog');
+    else if (input === 'contact') navigate('/contact');
+    else alert('❌ Page not found');
+
+    setSearchText('');
+  };
+
+  const handleKey = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const input = searchText.trim().toLowerCase();
-
-      // ✅ Match route based on input
-      if (input === 'home') navigate('/');
-      else if (input === 'about') navigate('/about');
-      else if (input === 'services' || input === 'service') navigate('/service');
-      else if (input === 'blog') navigate('/blog');
-      else if (input === 'contact') navigate('/contact');
-      else alert('❌ Page not found');
-
-      setSearchText(''); // Clear after navigation
+      handleSearch();
     }
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-3 py-2 m-0 sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-3 py-2 sticky-top">
       <div className="container-fluid">
         <Link className="navbar-brand fs-4 fw-semibold text-info" to="/">
-          ✈️ FlyNext
+          FlyNext
         </Link>
 
         <button
@@ -70,16 +75,19 @@ export default function Navbar() {
               </NavLink>
             </li>
 
-            {/* ✅ Updated Search Bar with Enter detection */}
-            <li className="nav-item d-none d-md-block">
+            {/* Compact Search Box */}
+            <li className="nav-item search-mini d-none d-md-flex">
               <input
-                className="form-control form-control-sm search-bar"
-                type="search"
-                placeholder="🔍 Search flights..."
+                className="search-mini-input"
+                type="text"
+                placeholder="✈"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                onKeyDown={handleSearchSubmit}
+                onKeyDown={handleKey}
               />
+              <button className="search-mini-btn" onClick={handleSearch}>
+                <FaSearch size={12} />
+              </button>
             </li>
           </ul>
         </div>
